@@ -1,0 +1,69 @@
+:root {
+  --bg: #eef2f1;
+  --paper: #ffffff;
+  --ink: #17302b;
+  --muted: #5d716c;
+  --line: #cfdad7;
+  --accent: #0f6b5c;
+  --accent-ink: #ffffff;
+  --danger: #b3382c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1a18;
+    --paper: #16251f;
+    --ink: #e4efec;
+    --muted: #93aaa4;
+    --line: #2a403a;
+    --accent: #4fc3ab;
+    --accent-ink: #0b1614;
+    --danger: #ef8b7f;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  line-height: 1.5;
+}
+.page { max-width: 600px; margin: 0 auto; padding: 48px 20px 80px; }
+.head h1 { font-size: 2.2rem; margin: 0; letter-spacing: -0.02em; }
+.sub { color: var(--muted); margin: 4px 0 28px; }
+
+.add { display: flex; gap: 8px; margin-bottom: 16px; }
+.add input {
+  flex: 1; padding: 12px 14px; font-size: 1rem;
+  border: 1px solid var(--line); border-radius: 6px;
+  background: var(--paper); color: var(--ink);
+}
+button {
+  font: inherit; cursor: pointer; padding: 10px 14px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+}
+.add button { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.error { color: var(--danger); margin: 0 0 12px; }
+
+.filters { display: flex; gap: 6px; margin-bottom: 14px; }
+.filters button { padding: 6px 12px; font-size: 0.9rem; }
+.filters button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.list li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.list li:last-child { border-bottom: 0; }
+.list input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+.text { flex: 1; word-break: break-word; }
+.edit { flex: 1; padding: 6px 8px; font-size: 1rem; border: 1px solid var(--accent); border-radius: 4px; background: var(--paper); color: var(--ink); }
+li.done .text { text-decoration: line-through; color: var(--muted); }
+.actions { display: flex; gap: 6px; }
+.actions button { padding: 4px 10px; font-size: 0.85rem; }
+.del { color: var(--danger); }
+.empty { color: var(--muted); padding: 24px 0; text-align: center; }
+
+@media (max-width: 480px) {
+  .list li { flex-wrap: wrap; }
+  .actions { width: 100%; justify-content: flex-end; }
+}
